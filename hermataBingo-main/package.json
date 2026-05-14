@@ -1,0 +1,25 @@
+{
+  "name": "bingo-web-platform",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,green \"npm run dev -w @bingo/web\" \"npm run dev -w @bingo/api\"",
+    "build": "npm run build -w @bingo/shared && npm run build -w @bingo/api && npm run build -w @bingo/web",
+    "test": "npm run test -ws",
+    "lint": "npm run lint -ws",
+    "clean": "rimraf node_modules apps/web/node_modules apps/api/node_modules packages/shared/node_modules apps/web/dist apps/api/dist packages/shared/dist apps/web/.vite dist"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.10"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "gstack": "github:garrytan/gstack"
+  }
+}

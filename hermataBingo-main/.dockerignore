@@ -1,0 +1,10 @@
+node_modules
+npm-debug.log
+dist
+.git
+.claude
+.env
+apps/api/bingo.db
+apps/api/dist
+apps/web/dist
+apps/web/.vite
